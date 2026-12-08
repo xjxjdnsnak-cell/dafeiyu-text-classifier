@@ -1,0 +1,62 @@
+{
+  "runtime": "Android 36 x86_64 emulator, app_process, one calling thread, no physical phone",
+  "artifact_sha256": "a82cabc298ab18bdcdfa3ee93817aea27a3603272865ec72b3d7f92dd00a9b41",
+  "model_sha256": "8f29b219416eb741f8678bd0e21ff22be5fc7dd6d41d74ec30f32bccd5594b2d",
+  "protocol": "8 passes. Single: warm up 500 calls, include normalization and all feature extraction, exclude file I/O and model loading. Groups: first pass warmup, time whole groups of 2+ only. Parity compares mode, eligibility and both decisions against JVM for every row.",
+  "results": {
+    "blind-profile": {
+      "rows": 228,
+      "parity": true,
+      "n": 1824,
+      "load_ms": 5.569,
+      "p50_ms": 0.0478,
+      "p95_ms": 0.1974,
+      "p99_ms": 0.7743
+    },
+    "frame-groups-1": {
+      "rows": 1215,
+      "parity": true,
+      "groups": 784,
+      "p50_ms": 0.0817,
+      "p95_ms": 0.4876,
+      "p99_ms": 0.9145,
+      "max_ms": 2.3477
+    },
+    "test-body": {
+      "rows": 2381,
+      "parity": true,
+      "n": 19048,
+      "load_ms": 7.92,
+      "p50_ms": 0.0273,
+      "p95_ms": 0.1269,
+      "p99_ms": 0.6069
+    },
+    "test-combined": {
+      "rows": 2381,
+      "parity": true,
+      "n": 19048,
+      "load_ms": 5.899,
+      "p50_ms": 0.0462,
+      "p95_ms": 0.2161,
+      "p99_ms": 0.957
+    },
+    "test-groups-1": {
+      "rows": 2381,
+      "parity": true,
+      "groups": 1379,
+      "p50_ms": 0.082,
+      "p95_ms": 0.4705,
+      "p99_ms": 1.7404,
+      "max_ms": 14.1475
+    },
+    "test-profile": {
+      "rows": 2381,
+      "parity": true,
+      "n": 19048,
+      "load_ms": 5.973,
+      "p50_ms": 0.0344,
+      "p95_ms": 0.1637,
+      "p99_ms": 0.7242
+    }
+  }
+}
