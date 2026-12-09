@@ -1,0 +1,133 @@
+{
+  "description": "Only group disagreements were reviewed. No independent accuracy estimate.",
+  "assumptions": {
+    "raw": "original labels",
+    "known": "omit undecided, retaining all unaudited agreements",
+    "retain": "keep original labels on undecided rows"
+  },
+  "review_counts": {
+    "确认误拦": 56,
+    "不确定": 6,
+    "原标签改判": 39,
+    "未填写": 1,
+    "确认漏判": 12
+  },
+  "unverified_agreements": 9697,
+  "selection_sha256": "0dfa6f2fe010d8f6438ecc76f315052964865283cd85a76fe494dde370945bdc",
+  "model_sha256": "8f29b219416eb741f8678bd0e21ff22be5fc7dd6d41d74ec30f32bccd5594b2d",
+  "classifier_sha256": "d966ac254dcf15fa11083e23b0d08f0bdc2a3806ffc2b2daa987d953c4e5ef47",
+  "group": {
+    "raw": {
+      "n": 9811,
+      "accuracy": 0.9883803893588828,
+      "weighted_accuracy": 0.9883803893588828,
+      "recall": 0.9903614457831326,
+      "fpr": 0.013343499809378575,
+      "precision": 0.9847527771727292,
+      "tp": 4521,
+      "fp": 70,
+      "fn": 44,
+      "tn": 5176
+    },
+    "retain": {
+      "n": 9811,
+      "accuracy": 0.9923555193150545,
+      "weighted_accuracy": 0.9923555193150545,
+      "recall": 0.9967003959524857,
+      "fpr": 0.011396011396011397,
+      "precision": 0.9869309518623394,
+      "tp": 4531,
+      "fp": 60,
+      "fn": 15,
+      "tn": 5205
+    },
+    "known": {
+      "n": 9804,
+      "accuracy": 0.993064055487556,
+      "weighted_accuracy": 0.993064055487556,
+      "recall": 0.9973585736297601,
+      "fpr": 0.01064436418931762,
+      "precision": 0.9877915849138871,
+      "tp": 4531,
+      "fp": 56,
+      "fn": 12,
+      "tn": 5205
+    }
+  },
+  "single": {
+    "raw": {
+      "n": 9811,
+      "accuracy": 0.9883803893588828,
+      "weighted_accuracy": 0.9883803893588828,
+      "recall": 0.9903614457831326,
+      "fpr": 0.013343499809378575,
+      "precision": 0.9847527771727292,
+      "tp": 4521,
+      "fp": 70,
+      "fn": 44,
+      "tn": 5176
+    },
+    "retain": {
+      "n": 9811,
+      "accuracy": 0.9915401080419937,
+      "weighted_accuracy": 0.9915401080419937,
+      "recall": 0.9958205015398153,
+      "fpr": 0.012155745489078822,
+      "precision": 0.9860596819864953,
+      "tp": 4527,
+      "fp": 64,
+      "fn": 19,
+      "tn": 5201
+    },
+    "known": {
+      "n": 9804,
+      "accuracy": 0.9921460628314973,
+      "weighted_accuracy": 0.9921460628314973,
+      "recall": 0.9964780981730135,
+      "fpr": 0.011594753849078121,
+      "precision": 0.9867044463818657,
+      "tp": 4527,
+      "fp": 61,
+      "fn": 16,
+      "tn": 5200
+    }
+  },
+  "prior_group": {
+    "raw": {
+      "n": 9811,
+      "accuracy": 0.987055346040159,
+      "weighted_accuracy": 0.987055346040159,
+      "recall": 0.9879518072289156,
+      "fpr": 0.013724742661075104,
+      "precision": 0.9842863378437363,
+      "tp": 4510,
+      "fp": 72,
+      "fn": 55,
+      "tn": 5174
+    },
+    "retain": {
+      "n": 9811,
+      "accuracy": 0.9900112119050046,
+      "weighted_accuracy": 0.9900112119050046,
+      "recall": 0.9931808183018038,
+      "fpr": 0.012725546058879392,
+      "precision": 0.9853775643823658,
+      "tp": 4515,
+      "fp": 67,
+      "fn": 31,
+      "tn": 5198
+    },
+    "known": {
+      "n": 9804,
+      "accuracy": 0.9906160750713995,
+      "weighted_accuracy": 0.9906160750713995,
+      "recall": 0.9938366718027735,
+      "fpr": 0.012164987644934424,
+      "precision": 0.9860231491592051,
+      "tp": 4515,
+      "fp": 64,
+      "fn": 28,
+      "tn": 5197
+    }
+  }
+}

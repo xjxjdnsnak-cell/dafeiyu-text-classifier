@@ -16,7 +16,7 @@ public final class MobileCheck {
         }
         for (String s : new String[]{null, " ", "@甲 @乙", "回复 @小猫 : [doge]", "＠小猫！"}) {
             MobileClassifier.Result r = model.predict(s, "大肥鱼", 2, 0);
-            check(!r.eligible && !r.blocked && !r.blockedAtOnePercentBudget);
+            check(!r.eligible && !r.blocked && !r.blockedAtOnePercentBudget && !r.refined);
         }
         check(model.predict("@甲 [普通文字]").eligible);
         check(model.predict("回复 @甲 : 今天天气很好。").margin
@@ -31,9 +31,16 @@ public final class MobileCheck {
         check(single.mode == MobileClassifier.Mode.PROFILE);
         MobileClassifier.Result[] one = model.predictGroup(new String[]{"@甲", sample}, "小蓝", 2, 0);
         check(!one[0].eligible && one[1].margin == single.margin && one[1].mode == single.mode);
+        check(!one[0].refined && one[1].refinedMargin == single.refinedMargin);
+        check(model.predict(sample).refined == model.predict(sample).blocked);
+        MobileClassifier.Result request = model.predict("@春天 帮我安装这个", "秋天", 5, 1);
+        MobileClassifier.Result self = model.predict("@秋天 帮我安装这个", "秋天", 5, 1);
+        check(request.margin == self.margin);
+        check(self.refinedMargin - request.refinedMargin >= 2.49999);
         String other = "🌙 这场雨下了好久";
         MobileClassifier.Result[] a = model.predictGroup(new String[]{sample, other}, "小蓝", 2, 0);
         MobileClassifier.Result[] b = model.predictGroup(new String[]{other, sample}, "小蓝", 2, 0);
+        check(a[0].refinedMargin == b[1].refinedMargin && a[1].refinedMargin == b[0].refinedMargin);
         check(a[0].mode == MobileClassifier.Mode.GROUP_PROFILE);
         check(a[0].margin == b[1].margin && b[0].margin == a[1].margin);
         check(model.predictGroup(new String[]{sample, other}, "小蓝", -1, -1)[0].mode

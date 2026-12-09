@@ -4,6 +4,7 @@ import java.io.*;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.regex.Pattern;
 
 /**
  * Immutable offline scorer. Construct once off the UI thread, e.g. with
@@ -18,11 +19,16 @@ public final class MobileClassifier {
         public final boolean eligible, blocked, blockedAtOnePercentBudget;
         /** Uncalibrated margin. Compare only against this head's own cutoffs. */
         public final double margin;
+        /** Opt-in calibrated decision. The two original operating points stay available. */
+        public final boolean refined;
+        public final double refinedMargin;
 
-        private Result(Mode mode, boolean eligible, double margin, Head head) {
+        private Result(Mode mode, boolean eligible, double margin, Head head, double calibrated) {
             this.mode = mode;
             this.eligible = eligible;
             this.margin = margin;
+            refinedMargin = calibrated;
+            refined = eligible && calibrated >= 0;
             blocked = eligible && margin >= head.best;
             blockedAtOnePercentBudget = eligible && margin >= head.budget;
         }
@@ -60,7 +66,7 @@ public final class MobileClassifier {
     public Result predict(String body, String name, int level, int vipType) {
         String nick = name == null ? "" : Features.normalize(name);
         Mode mode = select(nick, level, vipType);
-        return decide(mode, features(body, nameScore(nick), level, vipType));
+        return decide(mode, features(body, nameScore(nick), level, vipType), body, nick);
     }
 
     private static Mode select(String nick, int level, int vipType) {
@@ -86,9 +92,55 @@ public final class MobileClassifier {
         return x;
     }
 
-    private Result decide(Mode mode, float[] x) {
-        Head head = heads[mode.ordinal()];
-        return new Result(mode, x != null, x == null ? Double.NEGATIVE_INFINITY : head.score(x), head);
+    private static final Pattern REQUEST = Pattern.compile(
+            "装[一下上个这]|安装|下载|看看|试试|去学|学学|学一|帮我|给我|可不可以|能不|能否|如何|怎么|分享|有没有|可以吗|求|试一下");
+
+    private double centered(Mode mode, float[] x) {
+        Head h = heads[mode.ordinal()];
+        return h.score(x) - h.best;
+    }
+
+    private Result decide(Mode mode, float[] x, String body, String nick) {
+        Head h = heads[mode.ordinal()];
+        if (x == null) return new Result(mode, false, Double.NEGATIVE_INFINITY, h, Double.NEGATIVE_INFINITY);
+        double raw = h.score(x);
+        double score = raw - h.best;
+        if (mode == Mode.BODY) return new Result(mode, true, raw, h, score);
+
+        // Center each head at its own validation cutoff before blending. All heads
+        // reuse the same sparse projections. No repeated tokenization or history lookup.
+        double combined = mode == Mode.COMBINED ? score : centered(Mode.COMBINED, x);
+        boolean group = mode == Mode.GROUP_PROFILE || mode == Mode.GROUP;
+        boolean profile = mode == Mode.GROUP_PROFILE || mode == Mode.PROFILE;
+        if (profile) {
+            double noProfile = group ? centered(Mode.GROUP, x) : combined;
+            if (group) {
+                score = .70 * score + .30 * centered(Mode.PROFILE, x);
+                noProfile = .70 * noProfile + .30 * combined;
+            }
+            score = .55 * score + .45 * noProfile;
+        } else {
+            score += .5 * Math.max(0, centered(Mode.BODY, x) + 1);
+        }
+
+        String s = Features.normalize(body);
+        double offset = .5;
+        if (s.startsWith("@")) {
+            int end = s.indexOf(' ');
+            if (end > 1) {
+                String target = s.substring(1, end);
+                boolean self = nick.length() >= 2 && (target.equals(nick) || target.endsWith("/" + nick));
+                if (self) {
+                    // Self-mentions do not imply a request to another user.
+                    score = Math.max(score, Math.min(centered(Mode.BODY, x), combined));
+                } else if (REQUEST.matcher(s).region(end, s.length()).find()) {
+                    offset -= 2.5;
+                }
+            }
+        }
+        // Avoid promoting short symbol art into a block on the calibration offset alone.
+        if (x[1] + x[4] + x[5] < 2 && offset > 0) offset = 0;
+        return new Result(mode, true, raw, h, score + offset);
     }
 
     /** Optional. Supply distinct loaded comments from ONE author in ONE video, in display order.
@@ -120,7 +172,7 @@ public final class MobileClassifier {
                 x[46] = min;
                 x[47] = (float) (sum / n);
             }
-            results[i] = decide(mode, x);
+            results[i] = decide(mode, x, bodies[i], nick);
         }
         return results;
     }

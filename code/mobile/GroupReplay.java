@@ -7,6 +7,7 @@ import java.util.Locale;
 /** Cross-check optional same-video, same-author groups. Pass a round count for benchmarking. */
 public final class GroupReplay {
     public static void main(String[] args) throws IOException {
+        boolean refined = Boolean.getBoolean("mobile.refined") || (args.length > 3 && args[3].equals("refined"));
         try (InputStream file = new FileInputStream(args[0]);
              DataInputStream in = new DataInputStream(new BufferedInputStream(new FileInputStream(args[1])))) {
             MobileClassifier model = new MobileClassifier(file);
@@ -32,7 +33,7 @@ public final class GroupReplay {
                     MobileClassifier.Result[] out = model.predictGroup(rows[i], names[i], levels[i], vip[i]);
                     if (rows[i].length > 1 && round > 0) times[count++] = System.nanoTime() - start;
                     for (MobileClassifier.Result r : out) {
-                        flags.append((char) ('0' + (r.blocked ? 1 : 0) + (r.blockedAtOnePercentBudget ? 2 : 0)
+                        flags.append((char) ('0' + ((refined ? r.refined : r.blocked) ? 1 : 0) + (r.blockedAtOnePercentBudget ? 2 : 0)
                                 + (r.eligible ? 4 : 0) + 8 * r.mode.ordinal()));
                     }
                 }
