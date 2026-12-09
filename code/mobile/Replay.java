@@ -7,6 +7,7 @@ import java.util.Locale;
 /** JVM or Android app_process. Reports per-comment latency excluding file I/O. */
 public final class Replay {
     public static void main(String[] args) throws IOException {
+        boolean refined = Boolean.getBoolean("mobile.refined") || (args.length > 3 && args[3].equals("refined"));
         long start = System.nanoTime();
         MobileClassifier model;
         try (InputStream in = new FileInputStream(args[0])) {
@@ -35,7 +36,7 @@ public final class Replay {
                 long t = System.nanoTime();
                 MobileClassifier.Result r = model.predict(texts[k], names[k], levels[k], vip[k]);
                 ns[i] = System.nanoTime() - t;
-                char flag = (char) ('0' + (r.blocked ? 1 : 0) + (r.blockedAtOnePercentBudget ? 2 : 0)
+                char flag = (char) ('0' + ((refined ? r.refined : r.blocked) ? 1 : 0) + (r.blockedAtOnePercentBudget ? 2 : 0)
                         + (r.eligible ? 4 : 0) + 8 * r.mode.ordinal());
                 if (i < n) flags.append(flag);
                 else if (flags.charAt(k) != flag) throw new AssertionError("Unstable inference");

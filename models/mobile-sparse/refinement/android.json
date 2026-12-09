@@ -1,0 +1,29 @@
+{
+  "target": "Android API 36 x86_64 emulator, app_process, D8 min API 26, no UI or input I/O",
+  "aar_sha256": "0ed895a7f64c2d0391396478707fc7972459ce80ee22cd7240aa9601a47f28fb",
+  "single_warmup": 500,
+  "rounds": 40,
+  "group_measurement": "Only multi-comment groups, after a full warm-up pass, time per group",
+  "data": {
+    "dual120-group": {
+      "rows": 621,
+      "stats": "groups=1794 p50_ms=0.1523 p95_ms=1.1764 p99_ms=5.1196 max_ms=20.9043",
+      "parity": true
+    },
+    "user438-group": {
+      "rows": 438,
+      "stats": "groups=1365 p50_ms=0.1438 p95_ms=1.2207 p99_ms=3.9331 max_ms=10.0611",
+      "parity": true
+    },
+    "user438-single": {
+      "rows": 438,
+      "stats": "n=17520 load_ms=19.930 p50_ms=0.0680 p95_ms=0.4141 p99_ms=2.2791",
+      "parity": true
+    },
+    "dual120-single": {
+      "rows": 621,
+      "stats": "n=24840 load_ms=50.312 p50_ms=0.0680 p95_ms=0.3694 p99_ms=2.1810",
+      "parity": true
+    }
+  }
+}
