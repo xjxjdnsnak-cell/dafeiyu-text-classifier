@@ -1,0 +1,148 @@
+{
+  "description": "Filtered retrospective cohort. Only original group disagreements were reviewed. Not independent.",
+  "source_selection_sha256": "0dfa6f2fe010d8f6438ecc76f315052964865283cd85a76fe494dde370945bdc",
+  "selection_sha256": "c9c6297fc7608249f96b74a43ed9c8cac944c180f48e84f2d4bb09200357c3fe",
+  "model_sha256": "8f29b219416eb741f8678bd0e21ff22be5fc7dd6d41d74ec30f32bccd5594b2d",
+  "classifier_sha256": "d966ac254dcf15fa11083e23b0d08f0bdc2a3806ffc2b2daa987d953c4e5ef47",
+  "assumptions": {
+    "raw": "original labels",
+    "known": "omit undecided, retaining all unaudited agreements",
+    "retain": "keep original labels on undecided rows"
+  },
+  "reasons": {
+    "assistant": "Video assistant answer, generated summary or delivery receipt (not requests)",
+    "ad_review": "Ad flagged in the private review",
+    "ad_duplicate": "Duplicate of a reviewed ad",
+    "ad_referral": "Referral code, signup reward or affiliate link",
+    "ad_offer": "Sales, shared subscriptions or contact solicitation",
+    "ad_promo": "Product, service or resource promotion and traffic solicitation",
+    "ad_handle": "Direct commercial solicitation in the displayed name"
+  },
+  "excluded": {
+    "ad_review": 6,
+    "ad_referral": 33,
+    "assistant": 17,
+    "ad_handle": 48,
+    "ad_promo": 53,
+    "ad_offer": 12,
+    "ad_duplicate": 1
+  },
+  "excluded_original_disagreements": 22,
+  "remaining_original_negatives": 5085,
+  "remaining_original_positives": 4556,
+  "changed_group_predictions": 0,
+  "group": {
+    "raw": {
+      "n": 9641,
+      "accuracy": 0.9904574214293123,
+      "weighted_accuracy": 0.9904574214293123,
+      "recall": 0.9912203687445127,
+      "fpr": 0.010226155358898722,
+      "precision": 0.98861646234676,
+      "tp": 4516,
+      "fp": 52,
+      "fn": 40,
+      "tn": 5033
+    },
+    "known": {
+      "n": 9634,
+      "accuracy": 0.9943948515673656,
+      "weighted_accuracy": 0.9943948515673656,
+      "recall": 0.9973533303925893,
+      "fpr": 0.00823529411764706,
+      "precision": 0.99079754601227,
+      "tp": 4522,
+      "fp": 42,
+      "fn": 12,
+      "tn": 5058
+    },
+    "retain": {
+      "n": 9641,
+      "accuracy": 0.9936728555129136,
+      "weighted_accuracy": 0.9936728555129136,
+      "recall": 0.9966938505620454,
+      "fpr": 0.009012539184952978,
+      "precision": 0.9899299474605955,
+      "tp": 4522,
+      "fp": 46,
+      "fn": 15,
+      "tn": 5058
+    }
+  },
+  "single": {
+    "raw": {
+      "n": 9641,
+      "accuracy": 0.9901462503889638,
+      "weighted_accuracy": 0.9901462503889638,
+      "recall": 0.9912203687445127,
+      "fpr": 0.010816125860373648,
+      "precision": 0.9879676219645592,
+      "tp": 4516,
+      "fp": 55,
+      "fn": 40,
+      "tn": 5030
+    },
+    "known": {
+      "n": 9634,
+      "accuracy": 0.9933568611168777,
+      "weighted_accuracy": 0.9933568611168777,
+      "recall": 0.9966916629907366,
+      "fpr": 0.009607843137254901,
+      "precision": 0.9892732049036778,
+      "tp": 4519,
+      "fp": 49,
+      "fn": 15,
+      "tn": 5051
+    },
+    "retain": {
+      "n": 9641,
+      "accuracy": 0.9927393423918681,
+      "weighted_accuracy": 0.9927393423918681,
+      "recall": 0.9960326206744545,
+      "fpr": 0.01018808777429467,
+      "precision": 0.9886239334937651,
+      "tp": 4519,
+      "fp": 52,
+      "fn": 18,
+      "tn": 5052
+    }
+  },
+  "group_keep_ad_handles": {
+    "raw": {
+      "n": 9689,
+      "accuracy": 0.9901950665703375,
+      "weighted_accuracy": 0.9901950665703375,
+      "recall": 0.9907894736842106,
+      "fpr": 0.010333398323259895,
+      "precision": 0.9884051629840298,
+      "tp": 4518,
+      "fp": 53,
+      "fn": 42,
+      "tn": 5076
+    },
+    "known": {
+      "n": 9682,
+      "accuracy": 0.9943193555050609,
+      "weighted_accuracy": 0.9943193555050609,
+      "recall": 0.9973544973544973,
+      "fpr": 0.008356004663816556,
+      "precision": 0.9905846288592074,
+      "tp": 4524,
+      "fp": 43,
+      "fn": 12,
+      "tn": 5103
+    },
+    "retain": {
+      "n": 9689,
+      "accuracy": 0.9936009908143255,
+      "weighted_accuracy": 0.9936009908143255,
+      "recall": 0.9966953073364178,
+      "fpr": 0.00912621359223301,
+      "precision": 0.9897177860424414,
+      "tp": 4524,
+      "fp": 47,
+      "fn": 15,
+      "tn": 5103
+    }
+  }
+}
